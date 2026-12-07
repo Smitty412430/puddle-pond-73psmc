@@ -15,6 +15,24 @@ button.alt{background:var(--terra)}button.soft{background:#e8d9bb;color:var(--in
 #start{position:fixed;inset:0;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px;z-index:5}
 #start h1{font-size:clamp(30px,7vw,64px);color:var(--terra);margin:0}#start img{max-width:min(80vw,640px);max-height:38vh;border-radius:14px;box-shadow:0 6px 18px rgba(70,48,42,.25)}
 #dots{font-size:14px;opacity:.6}
+/* tablet held sideways: picture and words side by side in the layout, picture still the larger part */
+@media (orientation:landscape) and (min-height:621px) and (max-height:900px){
+ #caption{min-height:4.6em;font-size:clamp(18px,2.4vw,28px);padding:8px 18px}
+ #stage{padding-top:8px}
+}
+/* phone held sideways (short screen): the picture gets the whole screen, the words become a small caption on top of it */
+@media (orientation:landscape) and (max-height:620px){
+ #app{position:relative;max-width:none;height:100%}
+ #stage{padding:4px;height:100%}
+ #stage img{max-height:calc(100vh - 8px);max-width:100%;border-radius:10px}
+ #caption{position:absolute;left:50%;transform:translateX(-50%);bottom:54px;width:min(86vw,900px);min-height:0;padding:6px 14px;font-size:clamp(14px,2.6vw,20px);line-height:1.25;background:rgba(250,241,224,.86);border-radius:12px}
+ #title{font-size:clamp(18px,3.4vw,28px);margin-bottom:2px}
+ #bar{position:absolute;left:0;right:0;bottom:6px;padding:0 10px;gap:8px;flex-wrap:nowrap}
+ button{padding:7px 16px;font-size:clamp(13px,2.4vw,18px)}
+ #dots{position:absolute;top:6px;right:12px;padding:0;background:rgba(250,241,224,.8);border-radius:999px;padding:2px 10px}
+ #end{font-size:clamp(26px,6vw,46px)}
+ #start{flex-direction:row;gap:26px;padding:10px}#start img{max-height:78vh;max-width:46vw}#start h1{font-size:clamp(22px,4.4vw,38px)}
+}
 </style></head><body>
 <div id="start"><img id="cover" alt=""><h1>Super Qayla and the Puddle Pond</h1><div>A Christmas story for Qayla</div>
 <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="alt" id="bRead">&#128214; Read to me</button><button id="bSelf">&#128075; I'll read it myself</button></div></div>
